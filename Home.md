@@ -19,3 +19,30 @@ To ensure a smooth and organized development process, our team divided the tasks
 * **Detective Board ([Parsa Pordeli](https://github.com/ymmcake)):** Developed the interactive investigation board, utilizing `html2canvas` for exporting the board state.
 * **Reusable Forms & API Integration ([Parsa Pordeli](https://github.com/ymmcake)):** Designed modular form components using Tailwind CSS and connected them to the backend APIs using `axios`.
 * **Submissions Review Panel ([Parsa Pordeli](https://github.com/ymmcake)):** Implemented the interface for higher-ranking officers to review, approve, or reject pending system actions.
+
+---
+
+## Development Conventions
+
+### Naming Conventions
+* **Backend (Python & Django):** * Followed **PEP 8** standards.
+  * `snake_case` for variables, functions, and database fields (e.g., `crime_datetime`, `lead_detective`, `plate_number`).
+  * `PascalCase` for Classes and Models (e.g., `WitnessEvidence`, `CrimeScene`, `CaseSuspectLink`).
+* **Frontend (React & JavaScript):**
+  * `camelCase` for standard variables, hooks, and helper functions (e.g., `handleLogin`, `isVerified`).
+  * `PascalCase` for React Components and their corresponding file names (e.g., `DetectiveBoard.jsx`, `CaseCard.jsx`).
+
+
+### Commit Message Conventions
+* Followed a consistent commit message format: `<Backend|Frontend>: (component)? - message`
+    * Example: `Backend: case - changes suggested suspect details schema`
+    * Example: `Frontend: submission - clean up submission form`
+
+### Branching Strategy
+To maintain a fast-paced development cycle and avoid complex merge conflicts, our team adopted a **Trunk-Based Development** approach.
+
+
+
+
+
+
