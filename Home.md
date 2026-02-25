@@ -41,6 +41,28 @@ To ensure a smooth and organized development process, our team divided the tasks
 ### Branching Strategy
 To maintain a fast-paced development cycle and avoid complex merge conflicts, our team adopted a **Trunk-Based Development** approach.
 
+## Project Management and Task Allocation
+
+**TODO**
+
+## Key System Entities and Architectural Decisions
+* **`User`:** 
+  * *Why we need it:* The default Django user model is too basic for this domain. We extended `AbstractUser` to track real-world police attributes like a strict `national_id` and, most importantly, the physical `status` of a person in the system (e.g., `WANTED`, `ARRESTED`, `RELEASED_ON_BAIL`, `FREE`).
+
+* **`Case`:**
+  * *Why we need it:* This is the heart of the application. Everything revolves around a case. We designed it to act as a central hub that links the assigned lead detective, the supervisor, the suspects, and the complainants together. It also strictly tracks the `crime_level` (from Level 1 to Critical) and the current phase of the investigation (e.g., `INTEROGATING_SUSPECTS`, `GUILT_ASSESMENT`, or `TRIAL`).
+
+* **`Evidence` (Polymorphic Design):**
+  * *Why we need it:* Evidence isn't just one generic thing. A biological sample needs a coroner's report (`BioEvidence`), while a getaway car needs specific fields like color, license plate, or VIN (`VehicleEvidence`). Instead of making one giant, messy table with dozens of empty columns, we created a parent `Evidence` model and specific child models. This kept our database clean and allowed us to write custom validation logic (like ensuring a vehicle doesn't incorrectly have both a plate and a serial number simultaneously).
+
+* **`Submission`:**
+  * *Why we need it:* The project requirements demanded strict hierarchical approvals (RBAC). A regular officer can't just close a case or randomly add a suspect without oversight. The `Submission` model acts as a "waiting room" or buffer. When a user tries to perform a restricted action, a `Submission` is created and waits for a higher-ranking officer to approve or reject it. This design ensures accountability and traceability for all critical actions in the system.
+  
+* **`Complaint` & `CrimeScene`:**
+  * *Why we need it:* In reality, a citizen's complaint or a reported crime scene isn't automatically considered a full "Case" right away. We kept these entities separate from the `Case` model so they can be processed, reviewed, and approved independently before a formal investigation is opened.
+
+
+
 
 
 
