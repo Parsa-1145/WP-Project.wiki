@@ -72,7 +72,113 @@ To maintain a fast-paced development cycle and avoid complex merge conflicts, ou
 
 
 
+## AI generated examples:
+The account switcher component:
+```jsx
+<div className='relative text-xl w-56 flex justify-end'>
+  <details className='group'>
+    <summary className='flex min-w-0 cursor-pointer select-none items-center gap-2 rounded px-3 py-1 text-base hover:bg-white/5'>
+      <span className='flex min-w-0 items-baseline gap-1'>
+        <span className='underline underline-offset-4 decoration-2 whitespace-nowrap'>
+          Accounts
+        </span>
+        {activeUser && (
+          <span className='w-24 truncate text-sm text-white/70 group-open:text-white'>
+            {activeUser}
+          </span>
+        )}
+      </span>
+      <ChevronDown className='ml-1 h-3 w-3 text-white/70 transition-transform duration-150 group-open:rotate-180' />
+    </summary>
+    <div className='absolute right-0 z-20 mt-2 flex min-w-52 flex-col gap-2 rounded border border-white/20 bg-[#1f1f1f] p-3 text-left shadow-lg'>
+      {usernames.length === 0 ? (
+        <>
+          <div className='text-sm text-white/70'>No active accounts.</div>
+          <Link to='/login' className='hover:underline'>
+            Login
+          </Link>
+          <Link to='/signup' className='hover:underline'>
+            Signup
+          </Link>
+        </>
+      ) : (
+        <>
+          <div className='mb-1 text-sm font-semibold text-white/80'>
+            Switch account
+          </div>
+          <div className='flex flex-col gap-1'>
+              {usernames.map(username => (
+                <button
+                  key={username}
+                  type='button'
+                  onClick={() => {
+                    if (username !== activeUser)
+                      session.switch_account(username);
+                  }}
+                  className={`flex w-full cursor-pointer items-center justify-between rounded px-2 py-1 text-left text-sm hover:bg-white/10 ${
+                    username === activeUser
+                      ? 'bg-white/10 text-white'
+                    : 'text-white/80'
+                }`}
+              >
+                <span>{username}</span>
+                {username === activeUser && (
+                  <span className='ml-2 text-xs text-emerald-400'>
+                    Active
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+          <div className='my-2 h-px bg-white/10' />
+          <button
+            type='button'
+            onClick={() => navigate('/login')}
+            className='w-full cursor-pointer rounded px-2 py-1 text-left text-sm text-white/80 hover:bg-white/10'
+          >
+            Add account…
+          </button>
+          <button
+            type='button'
+            onClick={() => navigate('/signup')}
+            className='w-full cursor-pointer rounded px-2 py-1 text-left text-sm text-white/80 hover:bg-white/10'
+          >
+            Sign Up
+          </button>
+          <button
+            type='button'
+            onClick={() => session.logout()}
+            className='w-full cursor-pointer rounded px-2 py-1 text-left text-sm text-red-300 hover:bg-red-500/20'
+          >
+            Logout
+          </button>
+        </>
+      )}
+    </div>
+  </details>
+</div>
+```
+Case endpoints:
+```python
+class CaseEvidenceListView(AssignedCaseAccessMixin, generics.ListAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = EvidencePolymorphicSerializer
 
+    def get_queryset(self):
+        case = self.get_case()
+        return (
+            Evidence.objects
+            .filter(case_id=case.id)
+            .select_related(
+                "witnessevidence",
+                "bioevidence",
+                "vehicleevidence",
+                "identityevidence",
+                "otherevidence",
+            )
+            .order_by("-created_at")
+        )
+```
 
 
 
