@@ -25,7 +25,7 @@ To ensure a smooth and organized development process, our team divided the tasks
 ## Development Conventions
 
 ### Naming Conventions
-* **Backend (Python & Django):** * Followed **PEP 8** standards.
+* **Backend (Python & Django):**
   * `snake_case` for variables, functions, and database fields (e.g., `crime_datetime`, `lead_detective`, `plate_number`).
   * `PascalCase` for Classes and Models (e.g., `WitnessEvidence`, `CrimeScene`, `CaseSuspectLink`).
 * **Frontend (React & JavaScript):**
@@ -41,11 +41,12 @@ To ensure a smooth and organized development process, our team divided the tasks
 ### Branching Strategy
 To maintain a fast-paced development cycle and avoid complex merge conflicts, our team adopted a **Trunk-Based Development** approach.
 
+---
 ## Project Management and Task Allocation
 * We Divided the system requirements into **Backend** and **Frontend**. Within each part, we grouped requirements into main features such as Authentication, Case Management, Evidence Handling, etc.
 * Each requirements was assigned to a specific team member. We also discussed our progress and ensure smooth integration.
 
-
+---
 ## Key System Entities and Architectural Decisions
 * **`User`:** 
   * *Why we need it:* The default Django user model is too basic for this domain. We extended `AbstractUser` to track real-world police attributes like a strict `national_id` and, most importantly, the physical `status` of a person in the system (e.g., `WANTED`, `ARRESTED`, `RELEASED_ON_BAIL`, `FREE`).
@@ -62,7 +63,7 @@ To maintain a fast-paced development cycle and avoid complex merge conflicts, ou
 * **`Complaint` & `CrimeScene`:**
   * *Why we need it:* In reality, a citizen's complaint or a reported crime scene isn't automatically considered a full "Case" right away. We kept these entities separate from the `Case` model so they can be processed, reviewed, and approved independently before a formal investigation is opened.
 
-
+---
 ## NPM Packages
 * **`axios`**: We used this as our HTTP client to make API requests from the React frontend to our Django backend, making it easy to handle data and authentication tokens.
 * **`tailwindcss`**: We used this for our styling.
@@ -71,7 +72,7 @@ To maintain a fast-paced development cycle and avoid complex merge conflicts, ou
 * **`react-router-dom`**: Handled our client-side routing, letting users navigate smoothly between different views (like Cases, Evidence, and Submissions) without reloading the browser.
 
 
-
+---
 ## AI generated examples:
 The account switcher component:
 ```jsx
@@ -179,7 +180,20 @@ class CaseEvidenceListView(AssignedCaseAccessMixin, generics.ListAPIView):
             .order_by("-created_at")
         )
 ```
+---
+## AI Strengths and Weaknesses in Frontend Development
+**Strengths:**
 
+* **Speeding up Styling:** AI can center a div better that me :)
 
+**Weaknesses:**
+* **Hallucinating Classes:** It sometimes makes up Tailwind CSS utility classes that simply don't exist.
+* **DOM Measurement Confusion:** It has a terrible understanding of DOM element properties like `clientWidth` and `offsetWidth` (failing to grasp which ones include margins, borders, or padding).
 
+## AI Strengths and Weaknesses in Bacckend Development
+**Strengths:**
+* **Repetitive Tasks:** AI was great at writing basic CRUD views and write schema for Swagger docs.
+
+**Weaknesses:**
+* **Permission Confusion:** It couldn't follow best practices for defining permissions for every view.
 
