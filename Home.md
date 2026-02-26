@@ -42,8 +42,9 @@ To ensure a smooth and organized development process, our team divided the tasks
 To maintain a fast-paced development cycle and avoid complex merge conflicts, our team adopted a **Trunk-Based Development** approach.
 
 ## Project Management and Task Allocation
+* We Divided the system requirements into **Backend** and **Frontend**. Within each part, we grouped requirements into main features such as Authentication, Case Management, Evidence Handling, etc.
+* Each requirements was assigned to a specific team member. We also discussed our progress and ensure smooth integration.
 
-**TODO**
 
 ## Key System Entities and Architectural Decisions
 * **`User`:** 
