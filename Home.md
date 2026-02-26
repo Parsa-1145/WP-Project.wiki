@@ -63,6 +63,14 @@ To maintain a fast-paced development cycle and avoid complex merge conflicts, ou
   * *Why we need it:* In reality, a citizen's complaint or a reported crime scene isn't automatically considered a full "Case" right away. We kept these entities separate from the `Case` model so they can be processed, reviewed, and approved independently before a formal investigation is opened.
 
 
+## NPM Packages
+* **`axios`**: We used this as our HTTP client to make API requests from the React frontend to our Django backend, making it easy to handle data and authentication tokens.
+* **`tailwindcss`**: We used this for our styling.
+* **`html2canvas`**: This was specifically used in the Detective Board. It allows users to capture and download a "screenshot" of their investigation board.
+* **`lucide-react`**: Provided a clean and consistent set of icons for our buttons, menus, and dashboards.
+* **`react-router-dom`**: Handled our client-side routing, letting users navigate smoothly between different views (like Cases, Evidence, and Submissions) without reloading the browser.
+
+
 
 
 
