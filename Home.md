@@ -197,3 +197,16 @@ class CaseEvidenceListView(AssignedCaseAccessMixin, generics.ListAPIView):
 **Weaknesses:**
 * **Permission Confusion:** It couldn't follow best practices for defining permissions for every view.
 
+---
+## Architectural Decisions
+### Form Logic
+Originally, our frontend form logic was built strictly for submitting `Evidence`, without considering complex needs of other system entities. \
+As new requirements emerged, we had to put them onto the existing form architecture. This resulted in messy handling of `list` types.
+
+### UI Refactoring (`Retrieve` & `GenericList`)
+We made a mid-project decision to refactor the UI by introducing `Retrieve` and `GenericList` components. This was one of our good desicions.
+
+### Separating Evidence from Submissions
+We developed the `Evidence` system first, before fully designing the `Submissions` architecture. \
+Because the `Evidence` models and APIs were already built, we kept them separate from the newly introduced `Submissions` system. Looking back, this was a poor architectural decision. \
+Registering a new piece of evidence should have ideally been handled as just another type of `Submission`.
