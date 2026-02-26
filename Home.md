@@ -19,7 +19,7 @@ To ensure a smooth and organized development process, our team divided the tasks
 * **Detective Board ([Parsa Pordeli](https://github.com/ymmcake)):** Developed the interactive investigation board, utilizing `html2canvas` for exporting the board state.
 * **Reusable Forms & API Integration ([Parsa Pordeli](https://github.com/ymmcake)):** Designed modular form components using Tailwind CSS and connected them to the backend APIs using `axios`.
 * **Submissions Review Panel ([Parsa Pordeli](https://github.com/ymmcake)):** Implemented the interface for higher-ranking officers to review, approve, or reject pending system actions.
-
+**Styling(Tailwind) ([Parsa Zamiri](https://github.com/Parsa-1145)):** Styled to the components
 ---
 
 ## Development Conventions
@@ -184,7 +184,7 @@ class CaseEvidenceListView(AssignedCaseAccessMixin, generics.ListAPIView):
 ## AI Strengths and Weaknesses in Frontend Development
 **Strengths:**
 
-* **Speeding up Styling:** AI can center a div better that me :)
+* **Speeding up Styling:** AI can center a div better than me :)
 
 **Weaknesses:**
 * **Hallucinating Classes:** It sometimes makes up Tailwind CSS utility classes that simply don't exist.
